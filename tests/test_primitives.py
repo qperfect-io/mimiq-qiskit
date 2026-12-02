@@ -797,21 +797,14 @@ def test_evaluate_may_return_complex_values():
 # ── the site map behind a direct read ──────────────────────────────────
 
 
-def test_site_map_reads_a_permutation_base_off_its_values():
-    """0- and 1-based permutations both arrive; the values say which.
-
-    `apply_passes` composes as 1-based while every pass that ships today
-    emits 0-based, so the convention is read rather than assumed.
-    """
+def test_site_map_follows_a_final_layout():
+    """`layout[q]` is the site qubit `q` ends on; no layout means no move."""
     from mimiq_qiskit.local_terms import _site_map
 
-    zero_based = _site_map([[2, 0, 1]], 3)
-    assert [zero_based(q) for q in range(3)] == [2, 0, 1]
+    site = _site_map([[2, 0, 1]])
+    assert [site(q) for q in range(3)] == [2, 0, 1]
 
-    one_based = _site_map([[3, 1, 2]], 3)
-    assert [one_based(q) for q in range(3)] == [2, 0, 1]
-
-    assert [_site_map([None, None], 3)(q) for q in range(3)] == [0, 1, 2]
+    assert [_site_map([None, None])(q) for q in range(3)] == [0, 1, 2]
 
 
 def test_site_map_composes_the_passes_with_the_compile():
@@ -824,18 +817,11 @@ def test_site_map_composes_the_passes_with_the_compile():
     from mimiq_qiskit.local_terms import _site_map
 
     # 0 -> 1 -> 2, 1 -> 2 -> 0, 2 -> 0 -> 1.
-    site = _site_map([[1, 2, 0], [1, 2, 0]], 3)
+    site = _site_map([[1, 2, 0], [1, 2, 0]])
     assert [site(q) for q in range(3)] == [2, 0, 1]
 
     # A step that changed nothing drops out.
-    assert [_site_map([None, [1, 2, 0]], 3)(q) for q in range(3)] == [1, 2, 0]
-
-
-def test_site_map_rejects_a_non_permutation():
-    from mimiq_qiskit.local_terms import _site_map
-
-    with pytest.raises(ValueError, match="not a permutation"):
-        _site_map([[0, 0, 2]], 3)
+    assert [_site_map([None, [1, 2, 0]])(q) for q in range(3)] == [1, 2, 0]
 
 
 # ── preparation knobs come from `execute`, not from a copy ─────────────

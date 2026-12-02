@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-02
+
+### Changed
+- `MimiqEstimatorV2` on a local backend reads each Pauli term from the qubit given by the 0-based final layout that mimiqcircuits reports for the prepared circuit, which needs a mimiqcircuits with `initial_layout` and `final_layout` on its passes.
+
+### Build
+- Require `mimiqcircuits` 0.33, the first release whose passes report initial and final layouts.
+
 ## [0.5.1] - 2026-11-19
 
 ### Build

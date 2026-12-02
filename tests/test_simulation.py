@@ -671,6 +671,10 @@ def test_direct_terms_match_the_pushed_ones(nq):
     qc.h(0)
     for q in range(nq - 1):
         qc.cx(q, q + 1)
+    # A different angle per qubit, so a term read off the wrong qubit gives
+    # a different value: on the bare GHZ state every one-qubit Z is zero.
+    for q in range(nq):
+        qc.ry(0.1 * (q + 1), q)
 
     labels = ["I" * (nq - 1) + "Z", "Z" + "I" * (nq - 1), "Z" * nq, "X" * nq]
     observable = SparsePauliOp(labels, [1.0, -0.5, 0.25, 2.0])

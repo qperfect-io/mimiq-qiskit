@@ -125,26 +125,7 @@ def _prep_kwargs(backend, opts: dict) -> dict:
     return kwargs
 
 
-def _zero_based(permutation, num_qubits: int) -> list[int]:
-    """``permutation`` as ``old index -> new index``, 0-based.
-
-    ``apply_passes`` composes permutations as 1-based while the passes that
-    produce them are 0-based, so the base is read off the values rather than
-    assumed. A permutation whose base is ambiguous is the identity on one
-    qubit, where the two readings agree anyway.
-    """
-    sites = list(permutation)
-    if sorted(sites) == list(range(num_qubits)):
-        return sites
-    if sorted(sites) == list(range(1, num_qubits + 1)):
-        return [site - 1 for site in sites]
-    raise ValueError(
-        f"a qubit relabelling returned {sites!r}, which is not a permutation "
-        f"of {num_qubits} qubits"
-    )
-
-
-def _site_map(permutations, num_qubits: int) -> Callable[[int], int]:
+def _site_map(layouts) -> Callable[[int], int]:
     """Map a user-space qubit to the index it ends up on.
 
     A reorder relabels every qubit reference the circuit carries, which is
@@ -152,16 +133,13 @@ def _site_map(permutations, num_qubits: int) -> Callable[[int], int]:
     operations are in the circuit and are carried along. Terms evaluated
     afterwards are not, so they are mapped here instead.
 
-    ``permutations`` is the relabellings in the order they were applied, any
-    of them ``None`` for a step that changed nothing. Both steps exist
-    because backends differ on where reordering lives: exaqt puts it in the
-    pass pipeline, tensorweaver inside ``compile``, and either may use both.
+    ``layouts`` is the 0-based final layouts in the order they were applied,
+    ``layout[q]`` being where qubit ``q`` of that step's input ends up, any of
+    them ``None`` for a step that changed nothing. Both steps exist because
+    backends differ on where reordering lives: exaqt puts it in the pass
+    pipeline, tensorweaver inside ``compile``, and either may use both.
     """
-    steps = [
-        _zero_based(permutation, num_qubits)
-        for permutation in permutations
-        if permutation is not None
-    ]
+    steps = [layout for layout in layouts if layout is not None]
     if not steps:
         return lambda qubit: qubit
     if len(steps) == 1:
@@ -240,12 +218,9 @@ def local_evaluator(
                 circuit.push(mc.Barrier(1), width - 1)
 
             ctx = PassContext(backend=backend, rng=rngs.pass_)
-            prepared, pass_perm = apply_passes(passes, ctx, circuit)[:2]
+            prepared, _, pass_layout, _ = apply_passes(passes, ctx, circuit)
             compiled = backend.compile(prepared)
-            site = _site_map(
-                (pass_perm, compiled.metadata.qubit_permutation),
-                prepared.num_qubits(),
-            )
+            site = _site_map((pass_layout, compiled.metadata.final_layout))
 
             state = backend.build_state(
                 prepared.num_qubits(),

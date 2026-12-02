@@ -870,24 +870,8 @@ wheels = [
 ]
 
 [[package]]
-name = "mimiq-exaqt"
-version = "0.2.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mimiqcircuits" },
-    { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.11.*'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/31/8b0aa6ee0cc3d9562f80385a5bc5a7bd9a31161d7d2aaa00db43de4b9150/mimiq_exaqt-0.2.1-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:1c53c1267e96296a2c2bbcedb0eab15ab89e9cd87845b193f86665d2444499c6", size = 1389286, upload-time = "2026-08-20T15:27:51.461Z" },
-    { url = "https://files.pythonhosted.org/packages/7c/ef/5ffe73ce658e631fad906a5e6e488a5bc4846523625cf447a7400ddc7e4e/mimiq_exaqt-0.2.1-cp310-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:7d54f20f43ae1841b8cc61e3afa7f9757cf1c4ba1be9f83b643593ac4085be8a", size = 1508451, upload-time = "2026-08-20T15:20:00.987Z" },
-    { url = "https://files.pythonhosted.org/packages/dd/b1/aee82962f17057d15c544556953b64b0db00a3068ba6595205a24dcd15b7/mimiq_exaqt-0.2.1-cp310-abi3-win_amd64.whl", hash = "sha256:9f27884029673549d26dcd9c2ca87186af6b6c77ae638af8f1be7a559459a2a1", size = 1341775, upload-time = "2026-08-20T15:17:19.557Z" },
-]
-
-[[package]]
 name = "mimiq-qiskit"
-version = "0.5.1"
+version = "0.6.0"
 source = { editable = "." }
 dependencies = [
     { name = "mimiqcircuits" },
@@ -899,7 +883,6 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "mimiq-exaqt" },
     { name = "pytest" },
 ]
 docs = [
@@ -912,16 +895,13 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "mimiqcircuits", specifier = ">=0.32.0,<0.33" },
+    { name = "mimiqcircuits", specifier = ">=0.33.0,<0.34" },
     { name = "numpy", specifier = ">=1.26,<3" },
     { name = "qiskit", specifier = ">=2.0,<3" },
 ]
 
 [package.metadata.requires-dev]
-dev = [
-    { name = "mimiq-exaqt", specifier = ">=0.2,<0.3" },
-    { name = "pytest", specifier = ">=9,<10" },
-]
+dev = [{ name = "pytest", specifier = ">=9,<10" }]
 docs = [
     { name = "furo", specifier = ">=2024.1" },
     { name = "sphinx", specifier = ">=8,<9" },
@@ -930,7 +910,7 @@ docs = [
 
 [[package]]
 name = "mimiqcircuits"
-version = "0.32.0"
+version = "0.33.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bitarray" },
@@ -947,18 +927,18 @@ dependencies = [
     { name = "sympy" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5e/f3/89fa8574e8edf00dd87424f884f7f796a6a0ea0f135f9a051955d64c5a51/mimiqcircuits-0.32.0.tar.gz", hash = "sha256:eeea113e9209366f600d621b1c19b8e151576749d64beb4b1cf460f8951b3a10", size = 3290214, upload-time = "2026-11-19T12:54:26.642Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/4b/6a75f8f922be34dc6b8fc8948a07339639662b51d98658059f4bcdbecb1b/mimiqcircuits-0.33.0.tar.gz", hash = "sha256:e24fddc59a668c2ca791c479c9313ba3c88be1a9129ecdb8c4c6efa94b509fc1", size = 3387958, upload-time = "2026-12-02T02:32:37.219Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3e/07/a5c00f315eda089e9c416cce9d93905a81338807b2031a64ae06f61e301d/mimiqcircuits-0.32.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:724beb33dc56883bf2c003d24039b96b19e92e326b1c303c7c91920c27fcaae0", size = 1068198, upload-time = "2026-11-19T12:54:12.327Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/de/abd309d54b1a8f3fb6acc2ffd508f403d0e8e4def5e41374689b1733c40a/mimiqcircuits-0.32.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:cac82d83bb132eb78dabd4227bc11b8cd1442b452293945ca24c974ac079f5ea", size = 1047768, upload-time = "2026-11-19T12:54:13.79Z" },
-    { url = "https://files.pythonhosted.org/packages/f7/3b/143cb02e41f504465aefeb48a9c1020921b2d75015215e4da7db1ff16156/mimiqcircuits-0.32.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:007eaf6b7a2b76546c282098ce2630b5c7ee8a252cb18e6f1fc5986b90cfc58f", size = 1072421, upload-time = "2026-11-19T12:54:15.069Z" },
-    { url = "https://files.pythonhosted.org/packages/7f/23/6453a844a30198d33dfeef7d23b328a5f941cb54f5b6c2a3b4757d5f89c7/mimiqcircuits-0.32.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:c36e93dfc6af3a4674dccbedc8085ddde145d1cd31e6535b205e84070bd29c08", size = 1088012, upload-time = "2026-11-19T12:54:16.562Z" },
-    { url = "https://files.pythonhosted.org/packages/ab/7a/8ca4473bdab7e60e6b71f2b711fc3b5d3d26909a97ae3a0110c01293cb84/mimiqcircuits-0.32.0-cp310-abi3-win_amd64.whl", hash = "sha256:658faddbfe6f6ba3792764fcdfaa744cc78181d9489ab4e2c01e2c7621bbb16b", size = 1006802, upload-time = "2026-11-19T12:54:18.336Z" },
-    { url = "https://files.pythonhosted.org/packages/79/c6/ddc688e59d998ea9228d5b5cc0322bc74aee9e0760407ef43d356063bc81/mimiqcircuits-0.32.0-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:c3f1881fc8a00a7356cad6842bc1731636c32d82061c3dfe46385c604c91f56b", size = 1068608, upload-time = "2026-11-19T12:54:19.779Z" },
-    { url = "https://files.pythonhosted.org/packages/12/93/07d63e819d673c0789e74b03cd37e5935760d30b8ad4b80afaf972a7cfea/mimiqcircuits-0.32.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:eab69f1dd9e9678f67936e23ead0a2f1828acf0ad833891230a12352b8933bdc", size = 1044116, upload-time = "2026-11-19T12:54:21.034Z" },
-    { url = "https://files.pythonhosted.org/packages/95/97/f89606b1306dc47644d0e854f32e7fe7ebd2a2e313f0310026c39493e607/mimiqcircuits-0.32.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:87b12a5229e2e85a95c8380a45dd541fe6930aa4bffd90be2309de591c34d3b3", size = 1069435, upload-time = "2026-11-19T12:54:22.296Z" },
-    { url = "https://files.pythonhosted.org/packages/88/f0/55bcc56aa190f91c0d563085978c072928d1d8bbd8b8199ef7182a629fd5/mimiqcircuits-0.32.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:78674547018d3406a5b992a463497e9a151c01e1df375d480eabdaa4d2f40b6d", size = 1085830, upload-time = "2026-11-19T12:54:23.483Z" },
-    { url = "https://files.pythonhosted.org/packages/46/56/6e71cece7ff5cdd814d1a17d6cc69d03e4a133d0b0e6417d8b976f7c3a04/mimiqcircuits-0.32.0-cp314-cp314t-win_amd64.whl", hash = "sha256:92db23a954f091bb7c2d2d86b88fb93a6bdedaad389422efb17529dec8f9f053", size = 1003499, upload-time = "2026-11-19T12:54:24.723Z" },
+    { url = "https://files.pythonhosted.org/packages/34/18/7fb81edfd48a943b0406bc0029ba0713947bdcc0c4216298cc69d0457b57/mimiqcircuits-0.33.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:9a167879563492b05e72c28536717d3c18cb6c1a39a07474c35cb61a8f5d0af1", size = 1148049, upload-time = "2026-12-02T02:32:24.893Z" },
+    { url = "https://files.pythonhosted.org/packages/45/19/6a1b6b708542829b0a28fc966b2053b48e966c5a212a69a83a25052e1433/mimiqcircuits-0.33.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:0f00a3d156a564f37b4c9a0e7c8cebc1059f710355b627aab310fe8ea4f5f9cc", size = 1121914, upload-time = "2026-12-02T02:32:26.112Z" },
+    { url = "https://files.pythonhosted.org/packages/06/c9/bf4a89c2dda0ce04e126f7962f04fb3e1415c95af08eb20d2d9249eec5ce/mimiqcircuits-0.33.0-cp310-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:29d4c67aedbfeed40a97c838bd8a8a04296df604605219bdc4f71b98e4efb5b3", size = 1147504, upload-time = "2026-12-02T02:32:27.354Z" },
+    { url = "https://files.pythonhosted.org/packages/40/7b/e08ca4b3c4e76017785fbf696f8245b8716c77cdd52ffc1b348ae33e1194/mimiqcircuits-0.33.0-cp310-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:197182f8c46fad3e7bb879c6ca91d5927270dff9d8113bd03a18da24bbd8d6fe", size = 1169075, upload-time = "2026-12-02T02:32:28.434Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/db/b7544f4c9379e925b5e852a10e09ed7547550fc35750f4bceeda34167df9/mimiqcircuits-0.33.0-cp310-abi3-win_amd64.whl", hash = "sha256:9bc370fed36fe8e9a1529014e0403cbb932e2b67d51ee9af5179e85f983cf119", size = 1089801, upload-time = "2026-12-02T02:32:29.522Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/3d/24df536709df66bdf21d4bd32ba17ad2587d38c5986554562cee3ae3c10d/mimiqcircuits-0.33.0-cp314-cp314t-macosx_10_12_x86_64.whl", hash = "sha256:bb0fe9f9c18e60150ff17f3d8daf41f7ee52b114a87768c1bb3e25e4769a15d0", size = 1149530, upload-time = "2026-12-02T02:32:30.776Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/fa/c4d16f89b028c7d1d886752035af91639c01b1a5081f0765f797ae3f3472/mimiqcircuits-0.33.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:1ec3f3e16b56dcb95dd3d3b342646b023472e7dfccd9c607f6ae0270774b758b", size = 1118171, upload-time = "2026-12-02T02:32:32.016Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/32/236ebf2c6503e7d0fd54cd23a1eaf910a2e64351bc89611f4c8513d475e5/mimiqcircuits-0.33.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:0fd86eceadee492a6835e2f7372c3e068817d51110a7d8250e59759490d8df4f", size = 1143034, upload-time = "2026-12-02T02:32:33.283Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/48/494940aa16a65dca228059260b2fbe95cef1e710c8302acd9d7aa7e86064/mimiqcircuits-0.33.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:a7942e5e0a3f6316b0617dcc38e1de2ba652fb9583d4ad8e722c1083ad441d9d", size = 1166711, upload-time = "2026-12-02T02:32:34.584Z" },
+    { url = "https://files.pythonhosted.org/packages/09/e5/7a074e2fcc52e6006af6907db5abc7612e81481fd49bf4d5497acccf48c9/mimiqcircuits-0.33.0-cp314-cp314t-win_amd64.whl", hash = "sha256:8e97a2a2133b7ef8dece547ee1e540644b969e45550e2c6091ebad9c3f7b77e5", size = 1086367, upload-time = "2026-12-02T02:32:35.673Z" },
 ]
 
 [[package]]
